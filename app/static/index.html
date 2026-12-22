@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sn1p — URL Shortener</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark">sn1p<span class="accent">.</span></span>
+          <span class="brand-sub">url shortener / system design</span>
+        </div>
+        <div id="status-indicator" class="status" title="Live status from /readyz">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">checking…</span>
+        </div>
+      </header>
+
+      <section class="intro">
+        <h1>Short links, backed by real trade-offs.</h1>
+        <p class="lede">
+          Base62 sequence IDs, PostgreSQL source of truth, Redis cache-aside with negative caching,
+          and HTTP <code>302</code> redirects for accurate click counts.
+        </p>
+      </section>
+
+      <section class="composer" aria-label="Create a short link">
+        <form id="shorten-form" novalidate>
+          <div class="primary-row">
+            <label for="url-input" class="sr-only">Destination URL</label>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              placeholder="https://example.com/very/long/path"
+              autocomplete="off"
+              required
+            />
+            <button id="submit-btn" type="submit">Shorten &rarr;</button>
+          </div>
+
+          <div class="options-row">
+            <label class="opt">
+              <span>alias</span>
+              <input
+                id="alias-input"
+                name="custom_alias"
+                type="text"
+                placeholder="optional (e.g. sys-design)"
+                pattern="[a-zA-Z0-9_-]{3,32}"
+                autocomplete="off"
+              />
+            </label>
+            <label class="opt">
+              <span>expires</span>
+              <select id="expiry-select" name="expires_in">
+                <option value="">never</option>
+                <option value="1">1 hour</option>
+                <option value="24">24 hours</option>
+                <option value="168">7 days</option>
+                <option value="720">30 days</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <p id="form-error" class="feedback error" role="alert" hidden></p>
+
+        <div id="result-strip" class="result-strip" hidden>
+          <div>
+            <span class="result-label">created</span>
+            <a id="result-link" class="mono result-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="result-actions">
+            <button id="copy-btn" type="button" class="ghost-btn">Copy</button>
+            <a id="open-btn" class="ghost-btn" href="#" target="_blank" rel="noopener">Open &nearr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ledger" aria-label="Recent shortened links">
+        <div class="ledger-head">
+          <h2>Recent links</h2>
+          <div class="ledger-meta">
+            <span id="total-count" class="mono">0 links</span>
+            <button id="refresh-btn" type="button" class="text-btn">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Destination</th>
+                <th class="num">Clicks</th>
+                <th>Expires</th>
+                <th class="actions-col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="links-body">
+              <tr class="empty-row">
+                <td colspan="5">No links yet. Create one above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="stats-drawer" class="stats-drawer" hidden>
+          <div class="stats-head">
+            <span class="mono" id="stats-title"></span>
+            <button id="stats-close" type="button" class="text-btn">Close</button>
+          </div>
+          <div id="stats-content" class="stats-body"></div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>FastAPI &middot; PostgreSQL &middot; Redis &middot; HTTP 302</span>
+        <a href="/docs" target="_blank" rel="noopener">OpenAPI /docs &nearr;</a>
+      </footer>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
