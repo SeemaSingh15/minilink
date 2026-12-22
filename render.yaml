@@ -1,0 +1,29 @@
+# Render Blueprint for permanent $0/month hosting.
+# Pair with Neon (free PostgreSQL) and Upstash (free TLS Redis `rediss://`).
+# Note: Do NOT use Render's free Postgres because it expires after 30 days.
+
+services:
+  - type: web
+    name: sn1p-url-shortener
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: BASE_URL
+        sync: false # Set to your Render URL, e.g. https://sn1p-url-shortener.onrender.com
+      - key: DATABASE_URL
+        sync: false # Paste Neon connection string (postgres://...?sslmode=require)
+      - key: REDIS_URL
+        sync: false # Paste Upstash TLS URL (rediss://default:...@...upstash.io:6379)
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+      - key: NEGATIVE_CACHE_TTL_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_REQUESTS
+        value: "30"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
