@@ -1,1 +1,1 @@
-"""Test suite for sn1p URL shortener."""
+"""Test suite for minilink URL shortener."""

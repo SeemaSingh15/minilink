@@ -1,4 +1,4 @@
-# System Design Specification — sn1p URL Shortener
+# System Design Specification — minilink URL Shortener
 
 ## 1. Requirements
 

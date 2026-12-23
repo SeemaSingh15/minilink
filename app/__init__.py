@@ -1,1 +1,1 @@
-"""sn1p URL shortener package."""
+"""minilink URL shortener package."""

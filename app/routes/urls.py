@@ -90,7 +90,7 @@ async def shorten_url(
     limit_result = await limiter.check(_client_ip(request))
     if not limit_result.allowed:
         problem = ProblemDetails(
-            type="https://sn1p.dev/errors/rate-limit-exceeded",
+            type="https://minilink.dev/errors/rate-limit-exceeded",
             title="Too Many Requests",
             status=status.HTTP_429_TOO_MANY_REQUESTS,
             detail=f"Rate limit exceeded. Retry in {limit_result.retry_after_seconds} seconds.",

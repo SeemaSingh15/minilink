@@ -5,11 +5,9 @@
 
 ---
 
-## 0. First: What is `sn1p`?
+## 0. Project Name (`minilink`)
 
-`sn1p` is just a **placeholder project name** — a playful spelling of **"snip"** (cutting a long URL short, replacing `i` with `1` so it looks like a short code).
-
-It's **not** a library, framework, or secret tool. If you want a different name before pushing to GitHub (like `shorty`, `tiny`, `linkly`, or your own brand), it's a quick search-and-replace across `config.py`, `main.py`, `index.html`, `README.md`, `render.yaml`, and `pyproject.toml`.
+Originally scaffolded under a placeholder name and renamed to **`minilink`** to match the GitHub repository (`SeemaSingh15/minilink`).
 
 ---
 
@@ -95,7 +93,7 @@ Great when you just want to poke at the UI or code without turning on Docker!
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 ```
 - Open `http://localhost:8000`.
-- Notice the tiny status dot at the top right says **`db:ok · cache:degraded`** in amber! That *proves* fail-open resilience is working — Redis isn't running, yet creating and clicking links still works from SQLite (`sn1p_dev.db`).
+- Notice the tiny status dot at the top right says **`db:ok · cache:degraded`** in amber! That *proves* fail-open resilience is working — Redis isn't running, yet creating and clicking links still works from SQLite (`minilink_dev.db`).
 - Run tests & linter anytime:
   ```powershell
   .\.venv\Scripts\ruff.exe check app tests scripts
@@ -136,7 +134,7 @@ Checks untrusted user input *before* it touches the database or redirects a brow
 - **`ALLOWED_SCHEMES = {"http", "https"}`**: Blocks hackers from shortening `javascript:alert(1)` or `data:` links that could run evil scripts when clicked.
 - **`max_length = 2048`**: Stops someone from stuffing a 50 MB essay into our database.
 - **No whitespace check**: Catches broken URLs like `https://example.com/a b`.
-- **Self-redirect loop guard**: Stops someone from shortening our own URL (`sn1p.onrender.com/abc`) inside itself, preventing infinite loops.
+- **Self-redirect loop guard**: Stops someone from shortening our own URL (`minilink.onrender.com/abc`) inside itself, preventing infinite loops.
 - **`ALIAS_PATTERN` & `RESERVED_ALIASES`**: Ensures custom aliases are 3–32 safe characters and can't hijack real app routes like `/docs`, `/api`, `/healthz`, or `/readyz`.
 
 #### 6. `app/db.py` — Filing Cabinet Connection

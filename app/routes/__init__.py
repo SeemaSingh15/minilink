@@ -1,1 +1,1 @@
-"""HTTP route modules for sn1p URL shortener."""
+"""HTTP route modules for minilink URL shortener."""

@@ -20,7 +20,7 @@ async def fake_redis() -> FakeRedis:
 @pytest.fixture
 async def client(tmp_path: Path, fake_redis: FakeRedis) -> AsyncIterator[AsyncClient]:
     """Provide an async HTTPX client wired to a fresh per-test SQLite DB and FakeRedis."""
-    db_file = tmp_path / "test_sn1p.db"
+    db_file = tmp_path / "test_minilink.db"
     settings = Settings(
         base_url="http://testserver",
         database_url=f"sqlite+aiosqlite:///{db_file}",

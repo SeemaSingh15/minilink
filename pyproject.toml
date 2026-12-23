@@ -1,5 +1,5 @@
 [project]
-name = "sn1p-url-shortener"
+name = "minilink-url-shortener"
 version = "1.0.0"
 description = "Production-style URL shortener demonstrating core system design trade-offs (FastAPI, PostgreSQL, Redis)."
 requires-python = ">=3.11"

@@ -35,7 +35,7 @@ def test_rejects_oversized_url() -> None:
 
 def test_rejects_self_redirect_loop() -> None:
     with pytest.raises(ValueError, match="this shortener itself"):
-        validate_destination_url("https://sn1p.onrender.com/abc12", base_url="https://sn1p.onrender.com")
+        validate_destination_url("https://minilink.onrender.com/abc12", base_url="https://minilink.onrender.com")
 
 
 def test_accepts_valid_custom_alias() -> None:
