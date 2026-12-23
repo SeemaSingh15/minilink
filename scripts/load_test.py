@@ -69,7 +69,7 @@ async def run_benchmark(base_url: str, total_requests: int, concurrency: int) ->
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Benchmark sn1p redirect latency.")
+    parser = argparse.ArgumentParser(description="Benchmark minilink redirect latency.")
     parser.add_argument("--base-url", default="http://localhost:8000")
     parser.add_argument("--requests", type=int, default=200)
     parser.add_argument("--concurrency", type=int, default=20)

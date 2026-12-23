@@ -4,7 +4,7 @@
 
 services:
   - type: web
-    name: sn1p-url-shortener
+    name: minilink-url-shortener
     runtime: docker
     plan: free
     healthCheckPath: /healthz
@@ -14,7 +14,7 @@ services:
       - key: LOG_LEVEL
         value: INFO
       - key: BASE_URL
-        sync: false # Set to your Render URL, e.g. https://sn1p-url-shortener.onrender.com
+        sync: false # Set to your Render URL, e.g. https://minilink-url-shortener.onrender.com
       - key: DATABASE_URL
         sync: false # Paste Neon connection string (postgres://...?sslmode=require)
       - key: REDIS_URL

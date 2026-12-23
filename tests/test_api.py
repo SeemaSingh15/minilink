@@ -168,6 +168,6 @@ async def test_list_urls_endpoint(client: AsyncClient) -> None:
 async def test_serves_minimal_ui_assets(client: AsyncClient) -> None:
     index = await client.get("/")
     assert index.status_code == 200
-    assert "sn1p" in index.text
+    assert "minilink" in index.text
     assert (await client.get("/static/styles.css")).status_code == 200
     assert (await client.get("/static/app.js")).status_code == 200

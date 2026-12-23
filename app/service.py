@@ -27,7 +27,7 @@ class ShortenerError(Exception):
     """Base domain error mapped to RFC 7807 HTTP responses by route/exception handlers."""
 
     status_code: int = 400
-    error_type: str = "https://sn1p.dev/errors/bad-request"
+    error_type: str = "https://minilink.dev/errors/bad-request"
     title: str = "Bad Request"
 
     def __init__(self, detail: str) -> None:
@@ -37,25 +37,25 @@ class ShortenerError(Exception):
 
 class InvalidInputError(ShortenerError):
     status_code = 422
-    error_type = "https://sn1p.dev/errors/validation-error"
+    error_type = "https://minilink.dev/errors/validation-error"
     title = "Validation Error"
 
 
 class AliasConflictError(ShortenerError):
     status_code = 409
-    error_type = "https://sn1p.dev/errors/alias-conflict"
+    error_type = "https://minilink.dev/errors/alias-conflict"
     title = "Alias Already Exists"
 
 
 class UrlNotFoundError(ShortenerError):
     status_code = 404
-    error_type = "https://sn1p.dev/errors/not-found"
+    error_type = "https://minilink.dev/errors/not-found"
     title = "Short Link Not Found"
 
 
 class UrlExpiredError(ShortenerError):
     status_code = 410
-    error_type = "https://sn1p.dev/errors/link-expired"
+    error_type = "https://minilink.dev/errors/link-expired"
     title = "Short Link Expired"
 
 

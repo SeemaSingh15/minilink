@@ -1,10 +1,10 @@
-# sn1p — URL Shortener
+# minilink — URL Shortener
 
 A minimal, production-style URL shortener built as a **system design study project** with FastAPI, PostgreSQL, and Redis. Every source file includes short comments explaining *why* each decision was made.
 
 ## What is a URL Shortener?
 
-A service that maps a long URL (up to 2048 chars) to a compact, unique code (e.g. `sn1p.dev/10000`) and redirects visitors back to the original URL. Reads typically outnumber writes **10:1 to 100:1**, making key generation, caching, and redirect semantics the core design challenges.
+A service that maps a long URL (up to 2048 chars) to a compact, unique code (e.g. `minilink.dev/10000`) and redirects visitors back to the original URL. Reads typically outnumber writes **10:1 to 100:1**, making key generation, caching, and redirect semantics the core design challenges.
 
 ## System Design (What We Built)
 

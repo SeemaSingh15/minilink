@@ -1,5 +1,5 @@
 /**
- * Minimal vanilla JS client for sn1p.
+ * Minimal vanilla JS client for minilink.
  * Zero build step or frontend framework — talks directly to `/api/v1/urls` and `/readyz`.
  * All server-supplied text is rendered via `textContent` to prevent XSS.
  */

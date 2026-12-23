@@ -58,7 +58,7 @@ def create_app(
         logger.info("Application stopped")
 
     app = FastAPI(
-        title="sn1p — URL Shortener API",
+        title="minilink — URL Shortener API",
         version="1.0.0",
         description="System design URL shortener built with FastAPI, PostgreSQL, and Redis.",
         lifespan=lifespan,

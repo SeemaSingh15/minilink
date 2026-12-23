@@ -47,12 +47,12 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    app_name: str = "sn1p"
+    app_name: str = "minilink"
     app_env: str = "development"
     base_url: str = "http://localhost:8000"
     log_level: str = "INFO"
 
-    database_url: str = "sqlite+aiosqlite:///./sn1p_dev.db"
+    database_url: str = "sqlite+aiosqlite:///./minilink_dev.db"
     redis_url: str = "redis://localhost:6379/0"
 
     # Redis cache-aside TTLs (seconds)
